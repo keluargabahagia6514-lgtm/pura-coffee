@@ -1,0 +1,2309 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pura Coffee — Crafted with Passion, Served with Happiness</title>
+    <meta name="description" content="Pura Coffee - Nikmati pengalaman kopi premium dengan biji pilihan dan racikan barista berpengalaman. Crafted with Passion, Served with Happiness.">
+    <meta name="keywords" content="coffee shop, kopi, pura coffee, espresso, latte, premium coffee">
+    <meta property="og:title" content="Pura Coffee">
+    <meta property="og:description" content="Crafted with Passion, Served with Happiness">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ============================================
+           CSS VARIABLES & THEME
+           ============================================ */
+        :root {
+            --gold: #C9A96E;
+            --gold-light: #D4B87A;
+            --gold-dark: #B8944E;
+            --brown: #4A3728;
+            --brown-light: #6B5344;
+            --brown-dark: #2C1810;
+            --cream: #FFF8F0;
+            --cream-dark: #F5E6D3;
+            --white: #FFFFFF;
+            --black: #0A0A0A;
+            --black-light: #1A1A1A;
+            --black-lighter: #2A2A2A;
+            --gray: #888888;
+            --gray-light: #AAAAAA;
+            --gray-dark: #555555;
+            --success: #4CAF50;
+            --danger: #E74C3C;
+            --warning: #F39C12;
+            --radius: 12px;
+            --radius-lg: 20px;
+            --shadow: 0 4px 20px rgba(0,0,0,0.15);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.25);
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0A0A0A;
+            --bg-secondary: #141414;
+            --bg-card: #1A1A1A;
+            --bg-card-hover: #222222;
+            --text-primary: #F5F0EB;
+            --text-secondary: #A89888;
+            --text-muted: #666666;
+            --border: rgba(201,169,110,0.15);
+            --border-light: rgba(255,255,255,0.06);
+            --overlay: rgba(0,0,0,0.7);
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #FFFAF5;
+            --bg-secondary: #FFF5EB;
+            --bg-card: #FFFFFF;
+            --bg-card-hover: #FFF8F0;
+            --text-primary: #1A1A1A;
+            --text-secondary: #6B5344;
+            --text-muted: #999999;
+            --border: rgba(74,55,40,0.12);
+            --border-light: rgba(0,0,0,0.06);
+            --overlay: rgba(255,255,255,0.7);
+        }
+
+        /* ============================================
+           RESET & BASE
+           ============================================ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .script-font {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; display: block; }
+
+        /* ============================================
+           LOADING SCREEN
+           ============================================ */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--black);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            letter-spacing: 8px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .loader-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+            width: 0%;
+            animation: loadBar 2s ease forwards;
+            border-radius: 2px;
+        }
+
+        @keyframes loadBar {
+            0% { width: 0%; }
+            50% { width: 70%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================
+           NAVBAR
+           ============================================ */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.2rem 0;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(10,10,10,0.95);
+            backdrop-filter: blur(20px);
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        [data-theme="light"] .navbar.scrolled {
+            background: rgba(255,250,245,0.95);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 3px;
+        }
+
+        .nav-logo span {
+            font-weight: 400;
+            color: var(--text-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .nav-cta {
+            padding: 0.6rem 1.5rem;
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(201,169,110,0.4);
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1920&q=80') center/cover no-repeat;
+            transform: scale(1.05);
+            transition: transform 10s ease;
+        }
+
+        .hero:hover .hero-bg {
+            transform: scale(1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.7) 50%, rgba(10,10,10,1) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 2rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: var(--white);
+            letter-spacing: 12px;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+            color: var(--gold-light);
+            margin-bottom: 2.5rem;
+            letter-spacing: 2px;
+            animation: fadeInUp 1s ease 0.7s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.9s both;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(201,169,110,0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 1.5px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-8px); }
+        }
+
+        /* ============================================
+           SECTION COMMONS
+           ============================================ */
+        .section {
+            padding: 6rem 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        .gold-line {
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 1rem auto;
+        }
+
+        /* ============================================
+           BEST SELLERS
+           ============================================ */
+        .best-sellers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border);
+        }
+
+        .menu-card-img {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .menu-card:hover .menu-card-img img {
+            transform: scale(1.08);
+        }
+
+        .menu-card-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .badge-best { background: var(--gold); color: var(--black); }
+        .badge-new { background: var(--success); color: var(--white); }
+        .badge-promo { background: var(--danger); color: var(--white); }
+
+        .menu-card-fav {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 36px;
+            height: 36px;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            border: none;
+            border-radius: 50%;
+            color: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .menu-card-fav:hover,
+        .menu-card-fav.active {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .menu-card-body {
+            padding: 1.5rem;
+        }
+
+        .menu-card-category {
+            font-size: 0.75rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-card-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-card-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-card-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .menu-card-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: var(--gold);
+            font-size: 0.85rem;
+        }
+
+        /* ============================================
+           TODAY'S SPECIAL
+           ============================================ */
+        .special-section {
+            background: var(--bg-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .special-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201,169,110,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .special-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .special-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .special-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+        }
+
+        .special-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(201,169,110,0.2);
+            border-radius: var(--radius-lg);
+            pointer-events: none;
+        }
+
+        .special-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .special-content .script-font {
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .special-content p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .special-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .special-feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .special-feature-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(201,169,110,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        /* ============================================
+           PROMO SECTION
+           ============================================ */
+        .promo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .promo-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .promo-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(201,169,110,0.15);
+        }
+
+        .promo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+        }
+
+        .promo-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .promo-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .promo-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .promo-code {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(201,169,110,0.1);
+            border: 1px dashed var(--gold);
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+        }
+
+        .promo-countdown {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .countdown-item {
+            background: var(--bg-secondary);
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 50px;
+        }
+
+        .countdown-item .number {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold);
+            display: block;
+        }
+
+        .countdown-item .label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        /* ============================================
+           REVIEWS
+           ============================================ */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        .review-card:hover {
+            border-color: var(--border);
+            transform: translateY(-3px);
+        }
+
+        .review-stars {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--black);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .review-author-info h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .review-author-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           INSTAGRAM FEED
+           ============================================ */
+        .insta-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.5rem;
+        }
+
+        .insta-item {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .insta-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .insta-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .insta-item::after {
+            content: '\f16d';
+            font-family: 'Font Awesome 6 Brands';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .insta-item:hover::after {
+            opacity: 1;
+        }
+
+        /* ============================================
+           GALLERY PREVIEW
+           ============================================ */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 250px);
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ============================================
+           MENU PAGE
+           ============================================ */
+        .menu-page-header {
+            padding: 8rem 0 3rem;
+            text-align: center;
+            background: var(--bg-secondary);
+        }
+
+        .menu-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.8rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 50px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .filter-tab {
+            padding: 0.6rem 1.2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 50px;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .filter-tab:hover,
+        .filter-tab.active {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        .sort-select {
+            padding: 0.8rem 1.2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius);
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        /* ============================================
+           RECOMMENDATION QUIZ
+           ============================================ */
+        .quiz-section {
+            background: var(--bg-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-section::before {
+            content: '?';
+            position: absolute;
+            right: -5%;
+            top: -20%;
+            font-size: 30rem;
+            font-family: 'Playfair Display', serif;
+            color: rgba(201,169,110,0.03);
+            pointer-events: none;
+        }
+
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quiz-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .quiz-progress {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border-light);
+            transition: var(--transition);
+        }
+
+        .quiz-dot.active {
+            background: var(--gold);
+            width: 30px;
+            border-radius: 5px;
+        }
+
+        .quiz-dot.done {
+            background: var(--gold);
+        }
+
+        .quiz-question {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .quiz-option {
+            padding: 1.2rem;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .quiz-option:hover {
+            border-color: var(--gold);
+            background: rgba(201,169,110,0.05);
+        }
+
+        .quiz-option.selected {
+            border-color: var(--gold);
+            background: rgba(201,169,110,0.1);
+            color: var(--gold);
+        }
+
+        .quiz-option .icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-result {
+            display: none;
+        }
+
+        .quiz-result.show {
+            display: block;
+        }
+
+        /* ============================================
+           PROMOS PAGE
+           ============================================ */
+        .promo-hero {
+            padding: 8rem 0 3rem;
+            text-align: center;
+            background: var(--bg-secondary);
+        }
+
+        /* ============================================
+           LOCATION PAGE
+           ============================================ */
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .map-container {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            height: 450px;
+            border: 1px solid var(--border-light);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(201,169,110,0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-item p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-light);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.8rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer h4 {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .newsletter-form button {
+            padding: 0.8rem 1.5rem;
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .newsletter-form button:hover {
+            background: var(--gold-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-light);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ============================================
+           FLOATING ELEMENTS
+           ============================================ */
+        .floating-wa {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+            z-index: 100;
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+        }
+
+        .floating-wa:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+            100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 6rem;
+            width: 45px;
+            height: 45px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            z-index: 100;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        /* ============================================
+           ANIMATIONS
+           ============================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ============================================
+           PAGE NAVIGATION
+           ============================================ */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        /* ============================================
+           STATS
+           ============================================ */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding: 3rem 0;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 1024px) {
+            .special-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .location-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+            .gallery-item:nth-child(1) { grid-column: span 2; }
+            .insta-grid { grid-template-columns: repeat(3, 1fr); }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: block; }
+            .nav-cta { display: none; }
+
+            .nav-links.mobile-open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--bg-card);
+                padding: 2rem;
+                border-bottom: 1px solid var(--border);
+                gap: 1.5rem;
+            }
+
+            .hero h1 { letter-spacing: 6px; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .best-sellers-grid { grid-template-columns: 1fr; }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .promo-grid { grid-template-columns: 1fr; }
+            .menu-controls { flex-direction: column; }
+            .search-box { max-width: 100%; }
+            .quiz-options { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .gallery-item:nth-child(1) { grid-column: span 1; }
+            .insta-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-bar { grid-template-columns: 1fr 1fr; gap: 1rem; }
+            .special-image img { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOADING SCREEN -->
+    <div class="loader" id="loader">
+        <div class="loader-logo">PURA COFFEE</div>
+        <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" onclick="showPage('home')">PURA <span>COFFEE</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active" data-page="home" onclick="showPage('home')">Beranda</a></li>
+                <li><a href="#" data-page="menu" onclick="showPage('menu')">Menu</a></li>
+                <li><a href="#" data-page="promo" onclick="showPage('promo')">Promo</a></li>
+                <li><a href="#" data-page="recommendation" onclick="showPage('recommendation')">Rekomendasi</a></li>
+                <li><a href="#" data-page="location" onclick="showPage('location')">Kunjungi Kami</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+                <button class="nav-cta" onclick="showPage('menu')">Pesan Sekarang</button>
+                <button class="hamburger" onclick="toggleMobile()"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================== HOME PAGE ===================== -->
+    <div class="page active" id="page-home">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="hero-badge">☕ Specialty Coffee</div>
+                <h1>PURA COFFEE</h1>
+                <p class="hero-subtitle">Crafted with Passion, Served with Happiness.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-gold" onclick="showPage('menu')"><i class="fas fa-mug-hot"></i> Lihat Menu</a>
+                    <a href="#" class="btn btn-outline" onclick="showPage('location')"><i class="fas fa-calendar-check"></i> Reservasi Meja</a>
+                    <a href="#" class="btn btn-outline" onclick="showPage('location')"><i class="fas fa-map-marker-alt"></i> Kunjungi Kami</a>
+                </div>
+            </div>
+            <div class="hero-scroll">
+                <span>SCROLL</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- STATS -->
+        <section class="section" style="padding-top:3rem;padding-bottom:0">
+            <div class="container">
+                <div class="stats-bar reveal">
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Menu Pilihan</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Pelanggan Puas</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4.9</div>
+                        <div class="stat-label">Rating Google</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Biji Premium</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BEST SELLERS -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">Favorit Pelanggan</span>
+                    <h2 class="section-title">Menu Best Seller</h2>
+                    <div class="gold-line"></div>
+                    <p class="section-desc">Menu paling digemari yang wajib kamu coba saat berkunjung ke Pura Coffee</p>
+                </div>
+                <div class="best-sellers-grid" id="bestSellersGrid"></div>
+            </div>
+        </section>
+
+        <!-- TODAY'S SPECIAL -->
+        <section class="section special-section">
+            <div class="container">
+                <div class="special-grid">
+                    <div class="special-image reveal-left">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&q=80" alt="Today's Special" loading="lazy">
+                    </div>
+                    <div class="special-content reveal-right">
+                        <span class="script-font">Hari Ini</span>
+                        <h2>Today's Special</h2>
+                        <div class="gold-line" style="margin:1rem 0"></div>
+                        <p>Setiap hari kami menyajikan menu spesial yang dibuat dengan bahan-bahan pilihan terbaik. Nikmati pengalaman rasa yang berbeda setiap kunjunganmu.</p>
+                        <div class="special-features">
+                            <div class="special-feature">
+                                <div class="special-feature-icon"><i class="fas fa-leaf"></i></div>
+                                <div>
+                                    <strong>Biji Kopi Pilihan</strong>
+                                    <p style="font-size:0.85rem;color:var(--text-muted)">Single origin dari petani lokal terbaik</p>
+                                </div>
+                            </div>
+                            <div class="special-feature">
+                                <div class="special-feature-icon"><i class="fas fa-award"></i></div>
+                                <div>
+                                    <strong>Barista Berpengalaman</strong>
+                                    <p style="font-size:0.85rem;color:var(--text-muted)">Disiapkan oleh barista bersertifikat</p>
+                                </div>
+                            </div>
+                            <div class="special-feature">
+                                <div class="special-feature-icon"><i class="fas fa-heart"></i></div>
+                                <div>
+                                    <strong>Dibuat dengan Cinta</strong>
+                                    <p style="font-size:0.85rem;color:var(--text-muted)">Setiap cangkir disajikan dengan penuh perhatian</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-gold" onclick="showPage('menu')"><i class="fas fa-mug-hot"></i> Lihat Menu Spesial</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROMO -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">Penawaran Spesial</span>
+                    <h2 class="section-title">Promo Terbaru</h2>
+                    <div class="gold-line"></div>
+                    <p class="section-desc">Jangan lewatkan promo menarik dari Pura Coffee</p>
+                </div>
+                <div class="promo-grid" id="homePromoGrid"></div>
+            </div>
+        </section>
+
+        <!-- REVIEWS -->
+        <section class="section" style="background:var(--bg-secondary)">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">Testimoni</span>
+                    <h2 class="section-title">Review Pelanggan</h2>
+                    <div class="gold-line"></div>
+                    <p class="section-desc">Apa kata mereka tentang pengalaman di Pura Coffee</p>
+                </div>
+                <div class="reviews-grid" id="reviewsGrid"></div>
+            </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">Galeri</span>
+                    <h2 class="section-title">Suasana Pura Coffee</h2>
+                    <div class="gold-line"></div>
+                </div>
+                <div class="gallery-grid reveal">
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&q=80" alt="Interior" loading="lazy"></div>
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Coffee" loading="lazy"></div>
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80" alt="Latte Art" loading="lazy"></div>
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80" alt="Espresso" loading="lazy"></div>
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&q=80" alt="Beans" loading="lazy"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INSTAGRAM FEED -->
+        <section class="section" style="padding-bottom:4rem">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-label">@puracoffe</span>
+                    <h2 class="section-title">Ikuti Kami di Instagram</h2>
+                    <div class="gold-line"></div>
+                </div>
+                <div class="insta-grid reveal" id="instaGrid"></div>
+                <div style="text-align:center;margin-top:2rem">
+                    <a href="https://www.instagram.com/puracoffe/" target="_blank" class="btn btn-outline" style="color:var(--text-primary);border-color:var(--border)"><i class="fab fa-instagram"></i> Follow @puracoffe</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===================== MENU PAGE ===================== -->
+    <div class="page" id="page-menu">
+        <div class="menu-page-header">
+            <div class="container">
+                <span class="section-label">Explore</span>
+                <h1 class="section-title" style="font-size:3rem">Menu Kami</h1>
+                <div class="gold-line"></div>
+                <p class="section-desc">Temukan minuman dan makanan favoritmu dari koleksi lengkap kami</p>
+            </div>
+        </div>
+        <section class="section" style="padding-top:2rem">
+            <div class="container">
+                <div class="menu-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="menuSearch" placeholder="Cari menu..." oninput="filterMenu()">
+                    </div>
+                    <select class="sort-select" id="menuSort" onchange="filterMenu()">
+                        <option value="popular">Populer</option>
+                        <option value="price-low">Harga: Rendah ke Tinggi</option>
+                        <option value="price-high">Harga: Tinggi ke Rendah</option>
+                        <option value="name">Nama: A-Z</option>
+                    </select>
+                </div>
+                <div class="filter-tabs" id="filterTabs"></div>
+                <div class="best-sellers-grid" id="menuGrid"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===================== PROMO PAGE ===================== -->
+    <div class="page" id="page-promo">
+        <div class="promo-hero">
+            <div class="container">
+                <span class="section-label">Special Offers</span>
+                <h1 class="section-title" style="font-size:3rem">Promo & Penawaran</h1>
+                <div class="gold-line"></div>
+                <p class="section-desc">Nikmati berbagai promo menarik dari Pura Coffee</p>
+            </div>
+        </div>
+        <section class="section" style="padding-top:2rem">
+            <div class="container">
+                <div class="promo-grid" id="promoGrid"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===================== RECOMMENDATION PAGE ===================== -->
+    <div class="page" id="page-recommendation">
+        <div class="promo-hero">
+            <div class="container">
+                <span class="section-label">Personalized</span>
+                <h1 class="section-title" style="font-size:3rem">Temukan Kopi Favoritmu</h1>
+                <div class="gold-line"></div>
+                <p class="section-desc">Jawab beberapa pertanyaan dan kami akan merekomendasikan menu yang sempurna untukmu</p>
+            </div>
+        </div>
+        <section class="section quiz-section" style="padding-top:2rem">
+            <div class="container">
+                <div class="quiz-container" id="quizContainer"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===================== LOCATION PAGE ===================== -->
+    <div class="page" id="page-location">
+        <div class="promo-hero">
+            <div class="container">
+                <span class="section-label">Visit Us</span>
+                <h1 class="section-title" style="font-size:3rem">Kunjungi Kami</h1>
+                <div class="gold-line"></div>
+            </div>
+        </div>
+        <section class="section" style="padding-top:2rem">
+            <div class="container">
+                <div class="location-grid">
+                    <div class="map-container reveal-left">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3955.1!2d110.8!3d-7.55!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMzMnMDAuMCJTIDExMMKwNDgnMDAuMCJF!5e0!3m2!1sid!2sid!4v1" allowfullscreen loading="lazy"></iframe>
+                    </div>
+                    <div class="contact-info reveal-right">
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <h4>Alamat</h4>
+                                <p>Jl. Slamet Riyadi No. 123, Solo, Jawa Tengah 57111</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <h4>Jam Operasional</h4>
+                                <p>Senin - Jumat: 08.00 - 22.00 WIB<br>Sabtu - Minggu: 07.00 - 23.00 WIB</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+                            <div>
+                                <h4>WhatsApp</h4>
+                                <p>+62 812-3456-7890</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>hello@puracoffee.id</p>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="font-family:'Inter';font-size:0.9rem;font-weight:600;margin-bottom:1rem">Media Sosial</h4>
+                            <div class="social-links">
+                                <a href="https://www.instagram.com/puracoffe/" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                                <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                            </div>
+                        </div>
+                        <a href="https://maps.google.com" target="_blank" class="btn btn-gold" style="margin-top:1rem;justify-content:center"><i class="fas fa-directions"></i> Buka Google Maps</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3>PURA COFFEE</h3>
+                    <p>Crafted with Passion, Served with Happiness. Nikmati pengalaman kopi premium dengan biji pilihan dan racikan barista berpengalaman.</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/puracoffe/" target="_blank" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Navigasi</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('home')">Beranda</a></li>
+                        <li><a href="#" onclick="showPage('menu')">Menu</a></li>
+                        <li><a href="#" onclick="showPage('promo')">Promo</a></li>
+                        <li><a href="#" onclick="showPage('recommendation')">Rekomendasi</a></li>
+                        <li><a href="#" onclick="showPage('location')">Kunjungi Kami</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Menu</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showPage('menu')">Coffee</a></li>
+                        <li><a href="#" onclick="showPage('menu')">Non Coffee</a></li>
+                        <li><a href="#" onclick="showPage('menu')">Dessert</a></li>
+                        <li><a href="#" onclick="showPage('menu')">Snack</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Newsletter</h4>
+                    <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:1rem">Dapatkan info promo dan menu terbaru langsung di inbox kamu</p>
+                    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+                        <input type="email" placeholder="Email kamu" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Pura Coffee. All rights reserved.</p>
+                <p>Crafted with <i class="fas fa-heart" style="color:var(--danger)"></i> in Solo, Indonesia</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING ELEMENTS -->
+    <a href="https://wa.me/6281234567890" target="_blank" class="floating-wa" title="Chat WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+    // ============================================================
+    // DATA
+    // ============================================================
+    const menuData = [
+        { id: 1, name: "Caramel Macchiato", category: "Espresso Based", price: 38000, desc: "Espresso dengan susu steamed dan caramel sauce", image: "https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=600&q=80", badge: "best", rating: 4.9, popular: 95 },
+        { id: 2, name: "Affogato Almond", category: "Signature Coffee", price: 42000, desc: "Espresso dituang di atas vanilla ice cream dengan almond", image: "https://images.unsplash.com/photo-1579992357154-faf4bde95b3d?w=600&q=80", badge: "best", rating: 4.8, popular: 90 },
+        { id: 3, name: "Manual Brew V60", category: "Manual Brew", price: 35000, desc: "Single origin diseduh manual dengan V60", image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80", badge: "best", rating: 4.9, popular: 88 },
+        { id: 4, name: "Es Kopi Susu Pura", category: "Signature Coffee", price: 32000, desc: "Racikan khas Pura Coffee dengan susu segar dan gula aren", image: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80", badge: "best", rating: 5.0, popular: 98 },
+        { id: 5, name: "Matcha Latte", category: "Non Coffee", price: 35000, desc: "Premium matcha dengan susu steamed", image: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=600&q=80", badge: "new", rating: 4.7, popular: 82 },
+        { id: 6, name: "Cold Brew Original", category: "Coffee", price: 30000, desc: "Kopi dingin yang diseduh selama 18 jam", image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600&q=80", badge: "", rating: 4.6, popular: 75 },
+        { id: 7, name: "Cappuccino", category: "Espresso Based", price: 35000, desc: "Espresso dengan foam susu yang lembut", image: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80", badge: "", rating: 4.7, popular: 80 },
+        { id: 8, name: "Hazelnut Latte", category: "Espresso Based", price: 38000, desc: "Latte dengan sirup hazelnut yang harum", image: "https://images.unsplash.com/photo-1461596558513-330c8f70b1a3?w=600&q=80", badge: "new", rating: 4.5, popular: 70 },
+        { id: 9, name: "Roti Bakar Cokelat", category: "Snack", price: 25000, desc: "Roti panggang dengan topping cokelat dan keju", image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80", badge: "", rating: 4.4, popular: 65 },
+        { id: 10, name: "Cheesecake Strawberry", category: "Dessert", price: 38000, desc: "Cheesecake lembut dengan saus strawberry", image: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80", badge: "best", rating: 4.8, popular: 85 },
+        { id: 11, name: "Earl Grey Tea", category: "Tea", price: 25000, desc: "Teh Earl Grey premium dengan aroma bergamot", image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80", badge: "", rating: 4.3, popular: 55 },
+        { id: 12, name: "Vietnam Drip", category: "Manual Brew", price: 32000, desc: "Kopi Vietnam dengan susu kental manis", image: "https://images.unsplash.com/photo-1493376512014-0224e807e6b5?w=600&q=80", badge: "", rating: 4.5, popular: 68 },
+        { id: 13, name: "Red Velvet Latte", category: "Non Coffee", price: 35000, desc: "Minuman red velvet dengan susu steamed", image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600&q=80", badge: "new", rating: 4.6, popular: 72 },
+        { id: 14, name: "Nasi Goreng Pura", category: "Snack", price: 35000, desc: "Nasi goreng spesial dengan telur dan ayam", image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=80", badge: "", rating: 4.5, popular: 70 },
+        { id: 15, name: "Tiramisu", category: "Dessert", price: 42000, desc: "Dessert Italia dengan kopi dan mascarpone", image: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600&q=80", badge: "", rating: 4.7, popular: 78 },
+        { id: 16, name: "Jasmine Tea", category: "Tea", price: 22000, desc: "Teh jasmine dengan aroma melati yang harum", image: "https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?w=600&q=80", badge: "", rating: 4.2, popular: 50 },
+        { id: 17, name: "Flat White", category: "Espresso Based", price: 36000, desc: "Espresso dengan microfoam susu yang lembut", image: "https://images.unsplash.com/photo-1577968897966-3d4325b36b61?w=600&q=80", badge: "", rating: 4.6, popular: 73 },
+        { id: 18, name: "Mango Smoothie", category: "Non Coffee", price: 38000, desc: "Smoothie mangga segar dengan yogurt", image: "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=600&q=80", badge: "new", rating: 4.7, popular: 76 },
+    ];
+
+    const promoData = [
+        { id: 1, icon: "🎉", title: "Buy 1 Get 1", desc: "Beli 1 minuman coffee, gratis 1 minuman non-coffee. Berlaku setiap hari!", code: "BOGOPURA", hasCountdown: false },
+        { id: 2, icon: "⏰", title: "Happy Hour", desc: "Diskon 30% untuk semua menu setiap pukul 14.00 - 16.00 WIB", code: "HAPPYHOUR", hasCountdown: true, endDate: "2025-02-28T23:59:59" },
+        { id: 3, icon: "🎓", title: "Diskon Mahasiswa", desc: "Tunjukkan kartu mahasiswa dan dapatkan diskon 20% untuk semua menu", code: "MAHASISWA", hasCountdown: false },
+        { id: 4, icon: "🌟", title: "Weekend Special", desc: "Setiap Sabtu-Minggu, nikmati gratis dessert untuk pembelian di atas Rp 100.000", code: "WEEKEND", hasCountdown: false },
+    ];
+
+    const reviewData = [
+        { name: "Anisa Putri", initial: "A", rating: 5, text: "Kopinya enak banget! Suasananya juga cozy, cocok buat kerja atau nongkrong. Es Kopi Susu Pura-nya juara!", city: "Solo" },
+        { name: "Rizky Pratama", initial: "R", rating: 5, text: "Tempatnya aesthetic dan instagramable. Baristanya ramah, pelayanan cepat. Pasti bakal balik lagi!", city: "Jakarta" },
+        { name: "Dewi Lestari", initial: "D", rating: 5, text: "Manual brew-nya top! Biji kopinya fresh dan baristanya paham betul tentang kopi. Recommended!", city: "Yogyakarta" },
+        { name: "Fajar Nugroho", initial: "F", rating: 4, text: "Dessert-nya enak-enak, terutama cheesecake-nya. Harga juga reasonable untuk kualitas premium.", city: "Semarang" },
+        { name: "Maya Sari", initial: "M", rating: 5, text: "Tempat ngopi terbaik di Solo! Desain interior-nya elegant dan menu-nya beragam. Love it!", city: "Solo" },
+        { name: "Budi Santoso", initial: "B", rating: 5, text: "Cold brew-nya pas banget untuk cuaca panas. Pelayanannya juga fast response. 5 stars!", city: "Surabaya" },
+    ];
+
+    const quizQuestions = [
+        { q: "Kamu lebih suka kopi yang...", options: [{ text: "Manis & Creamy", icon: "🍯", value: "sweet" }, { text: "Pahit & Strong", icon: "☕", value: "bitter" }] },
+        { q: "Kamu lebih suka minuman...", options: [{ text: "Panas ☕", icon: "🔥", value: "hot" }, { text: "Dingin 🧊", icon: "❄️", value: "cold" }] },
+        { q: "Kamu ingin...", options: [{ text: "Kopi", icon: "☕", value: "coffee" }, { text: "Non Kopi", icon: "🍵", value: "noncoffee" }] },
+        { q: "Kamu suka rasa yang...", options: [{ text: "Creamy & Lembut", icon: "🥛", value: "creamy" }, { text: "Bold & Kuat", icon: "💪", value: "strong" }] },
+    ];
+
+    // ============================================================
+    // THEME
+    // ============================================================
+    function toggleTheme() {
+        const html = document.documentElement;
+        const current = html.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        const icon = document.querySelector('#themeToggle i');
+        icon.className = next === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+        localStorage.setItem('pura-theme', next);
+    }
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem('pura-theme');
+    if (savedTheme) {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        if (savedTheme === 'light') {
+            document.querySelector('#themeToggle i').className = 'fas fa-sun';
+        }
+    }
+
+    // ============================================================
+    // NAVIGATION
+    // ============================================================
+    function showPage(page) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + page).classList.add('active');
+
+        document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+        const activeLink = document.querySelector(`.nav-links a[data-page="${page}"]`);
+        if (activeLink) activeLink.classList.add('active');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.getElementById('navLinks').classList.remove('mobile-open');
+
+        if (page === 'recommendation') initQuiz();
+        if (page === 'menu') filterMenu();
+    }
+
+    function toggleMobile() {
+        document.getElementById('navLinks').classList.toggle('mobile-open');
+    }
+
+    // ============================================================
+    // SCROLL EFFECTS
+    // ============================================================
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        const scrollTop = document.getElementById('scrollTop');
+
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+
+        if (window.scrollY > 500) {
+            scrollTop.classList.add('visible');
+        } else {
+            scrollTop.classList.remove('visible');
+        }
+
+        // Reveal animations
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 100) {
+                el.classList.add('visible');
+            }
+        });
+    });
+
+    // ============================================================
+    // RENDER FUNCTIONS
+    // ============================================================
+    function renderMenuCard(item) {
+        const favorites = JSON.parse(localStorage.getItem('pura-favorites') || '[]');
+        const isFav = favorites.includes(item.id);
+        const badges = { best: 'Best Seller', new: 'New', promo: 'Promo' };
+
+        return `
+            <div class="menu-card reveal" data-category="${item.category}" data-name="${item.name.toLowerCase()}" data-price="${item.price}" data-popular="${item.popular}">
+                <div class="menu-card-img">
+                    <img src="${item.image}" alt="${item.name}" loading="lazy">
+                    ${item.badge ? `<span class="menu-card-badge badge-${item.badge}">${badges[item.badge]}</span>` : ''}
+                    <button class="menu-card-fav ${isFav ? 'active' : ''}" onclick="toggleFav(event, ${item.id})">
+                        <i class="fas fa-heart"></i>
+                    </button>
+                </div>
+                <div class="menu-card-body">
+                    <div class="menu-card-category">${item.category}</div>
+                    <h3 class="menu-card-name">${item.name}</h3>
+                    <p class="menu-card-desc">${item.desc}</p>
+                    <div class="menu-card-footer">
+                        <span class="menu-card-price">Rp ${item.price.toLocaleString('id-ID')}</span>
+                        <span class="menu-card-rating"><i class="fas fa-star"></i> ${item.rating}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function toggleFav(e, id) {
+        e.stopPropagation();
+        let favorites = JSON.parse(localStorage.getItem('pura-favorites') || '[]');
+        if (favorites.includes(id)) {
+            favorites = favorites.filter(f => f !== id);
+        } else {
+            favorites.push(id);
+        }
+        localStorage.setItem('pura-favorites', JSON.stringify(favorites));
+        const btn = e.currentTarget;
+        btn.classList.toggle('active');
+    }
+
+    function renderBestSellers() {
+        const best = menuData.filter(m => m.badge === 'best').slice(0, 4);
+        document.getElementById('bestSellersGrid').innerHTML = best.map(renderMenuCard).join('');
+    }
+
+    function renderReviews() {
+        document.getElementById('reviewsGrid').innerHTML = reviewData.map(r => `
+            <div class="review-card reveal">
+                <div class="review-stars">${'<i class="fas fa-star"></i> '.repeat(r.rating)}</div>
+                <p class="review-text">"${r.text}"</p>
+                <div class="review-author">
+                    <div class="review-avatar">${r.initial}</div>
+                    <div class="review-author-info">
+                        <h4>${r.name}</h4>
+                        <p>${r.city}</p>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderPromos(containerId) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = promoData.map(p => `
+            <div class="promo-card reveal">
+                <div class="promo-icon">${p.icon}</div>
+                <h3>${p.title}</h3>
+                <p>${p.desc}</p>
+                <div class="promo-code">${p.code}</div>
+                ${p.hasCountdown ? `
+                    <div class="promo-countdown" data-end="${p.endDate}">
+                        <div class="countdown-item"><span class="number cd-days">00</span><span class="label">Hari</span></div>
+                        <div class="countdown-item"><span class="number cd-hours">00</span><span class="label">Jam</span></div>
+                        <div class="countdown-item"><span class="number cd-mins">00</span><span class="label">Menit</span></div>
+                        <div class="countdown-item"><span class="number cd-secs">00</span><span class="label">Detik</span></div>
+                    </div>
+                ` : ''}
+            </div>
+        `).join('');
+
+        if (containerId === 'promoGrid') {
+            startCountdowns();
+        }
+    }
+
+    function renderInstagram() {
+        const images = [
+            'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80',
+            'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80',
+            'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400&q=80',
+            'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80',
+            'https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400&q=80',
+            'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=400&q=80',
+        ];
+        document.getElementById('instaGrid').innerHTML = images.map(img => `
+            <a href="https://www.instagram.com/puracoffe/" target="_blank" class="insta-item">
+                <img src="${img}" alt="Instagram" loading="lazy">
+            </a>
+        `).join('');
+    }
+
+    // ============================================================
+    // MENU PAGE
+    // ============================================================
+    const categories = ['Semua', 'Coffee', 'Signature Coffee', 'Espresso Based', 'Manual Brew', 'Non Coffee', 'Tea', 'Dessert', 'Snack'];
+    let activeCategory = 'Semua';
+
+    function renderFilterTabs() {
+        document.getElementById('filterTabs').innerHTML = categories.map(c =>
+            `<button class="filter-tab ${c === activeCategory ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>`
+        ).join('');
+    }
+
+    function setCategory(cat) {
+        activeCategory = cat;
+        renderFilterTabs();
+        filterMenu();
+    }
+
+    function filterMenu() {
+        const search = document.getElementById('menuSearch').value.toLowerCase();
+        const sort = document.getElementById('menuSort').value;
+
+        let filtered = menuData.filter(item => {
+            const matchCat = activeCategory === 'Semua' || item.category === activeCategory;
+            const matchSearch = item.name.toLowerCase().includes(search) || item.desc.toLowerCase().includes(search);
+            return matchCat && matchSearch;
+        });
+
+        switch (sort) {
+            case 'price-low': filtered.sort((a, b) => a.price - b.price); break;
+            case 'price-high': filtered.sort((a, b) => b.price - a.price); break;
+            case 'name': filtered.sort((a, b) => a.name.localeCompare(b.name)); break;
+            case 'popular': filtered.sort((a, b) => b.popular - a.popular); break;
+        }
+
+        document.getElementById('menuGrid').innerHTML = filtered.length
+            ? filtered.map(renderMenuCard).join('')
+            : '<div style="text-align:center;padding:3rem;color:var(--text-muted);grid-column:1/-1"><i class="fas fa-search" style="font-size:3rem;margin-bottom:1rem;display:block"></i>Menu tidak ditemukan</div>';
+    }
+
+    // ============================================================
+    // QUIZ / RECOMMENDATION
+    // ============================================================
+    let quizStep = 0;
+    let quizAnswers = [];
+
+    function initQuiz() {
+        quizStep = 0;
+        quizAnswers = [];
+        renderQuiz();
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quizContainer');
+
+        if (quizStep >= quizQuestions.length) {
+            // Show result
+            const result = getRecommendation();
+            container.innerHTML = `
+                <div class="quiz-card">
+                    <div style="font-size:3rem;margin-bottom:1rem">✨</div>
+                    <h2 style="margin-bottom:0.5rem">Rekomendasi Untukmu</h2>
+                    <p style="color:var(--text-secondary);margin-bottom:2rem">Berdasarkan preferensimu, kami merekomendasikan:</p>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin-bottom:2rem">
+                        ${result.map(r => `
+                            <div style="background:var(--bg-secondary);border-radius:16px;overflow:hidden;border:1px solid var(--border-light);text-align:left">
+                                <img src="${r.image}" alt="${r.name}" style="width:100%;height:180px;object-fit:cover">
+                                <div style="padding:1.25rem">
+                                    <div style="font-size:0.75rem;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.3rem">${r.category}</div>
+                                    <h3 style="font-size:1.1rem;margin-bottom:0.3rem">${r.name}</h3>
+                                    <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:0.5rem">${r.desc}</p>
+                                    <strong style="color:var(--gold)">Rp ${r.price.toLocaleString('id-ID')}</strong>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button class="btn btn-gold" onclick="initQuiz()"><i class="fas fa-redo"></i> Coba Lagi</button>
+                    <button class="btn btn-outline" style="color:var(--text-primary);border-color:var(--border);margin-left:0.5rem" onclick="showPage('menu')"><i class="fas fa-mug-hot"></i> Lihat Semua Menu</button>
+                </div>
+            `;
+            return;
+        }
+
+        const q = quizQuestions[quizStep];
+        container.innerHTML = `
+            <div class="quiz-card">
+                <div class="quiz-progress">
+                    ${quizQuestions.map((_, i) => `<div class="quiz-dot ${i === quizStep ? 'active' : i < quizStep ? 'done' : ''}"></div>`).join('')}
+                </div>
+                <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.5rem">Pertanyaan ${quizStep + 1} dari ${quizQuestions.length}</p>
+                <h3 class="quiz-question">${q.q}</h3>
+                <div class="quiz-options">
+                    ${q.options.map(o => `
+                        <button class="quiz-option" onclick="answerQuiz('${o.value}', this)">
+                            <span class="icon">${o.icon}</span>
+                            ${o.text}
+                        </button>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    function answerQuiz(value, btn) {
+        btn.classList.add('selected');
+        quizAnswers.push(value);
+        setTimeout(() => {
+            quizStep++;
+            renderQuiz();
+        }, 400);
+    }
+
+    function getRecommendation() {
+        let filtered = [...menuData];
+
+        // Filter by coffee/non-coffee preference
+        if (quizAnswers[2] === 'coffee') {
+            filtered = filtered.filter(m => ['Coffee', 'Signature Coffee', 'Espresso Based', 'Manual Brew'].includes(m.category));
+        } else if (quizAnswers[2] === 'noncoffee') {
+            filtered = filtered.filter(m => ['Non Coffee', 'Tea', 'Dessert', 'Snack'].includes(m.category));
+        }
+
+        // Filter by sweet/bitter preference
+        if (quizAnswers[0] === 'sweet') {
+            filtered = filtered.filter(m => ['Signature Coffee', 'Non Coffee', 'Dessert', 'Espresso Based'].includes(m.category));
+        }
+
+        // If creamy preference
+        if (quizAnswers[3] === 'creamy') {
+            filtered = filtered.filter(m => !['Manual Brew'].includes(m.category));
+        }
+
+        // Sort by popularity
+        filtered.sort((a, b) => b.popular - a.popular);
+
+        return filtered.slice(0, 3);
+    }
+
+    // ============================================================
+    // COUNTDOWN
+    // ============================================================
+    function startCountdowns() {
+        setInterval(() => {
+            document.querySelectorAll('.promo-countdown[data-end]').forEach(el => {
+                const end = new Date(el.getAttribute('data-end')).getTime();
+                const now = new Date().getTime();
+                const diff = end - now;
+
+                if (diff > 0) {
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+                    el.querySelector('.cd-days').textContent = String(days).padStart(2, '0');
+                    el.querySelector('.cd-hours').textContent = String(hours).padStart(2, '0');
+                    el.querySelector('.cd-mins').textContent = String(mins).padStart(2, '0');
+                    el.querySelector('.cd-secs').textContent = String(secs).padStart(2, '0');
+                }
+            });
+        }, 1000);
+    }
+
+    // ============================================================
+    // NEWSLETTER
+    // ============================================================
+    function handleNewsletter(e) {
+        e.preventDefault();
+        alert('Terima kasih telah berlangganan! 🎉');
+        e.target.reset();
+    }
+
+    // ============================================================
+    // LOADING SCREEN
+    // ============================================================
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.getElementById('loader').classList.add('hidden');
+        }, 2200);
+    });
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    function init() {
+        renderBestSellers();
+        renderReviews();
+        renderPromos('homePromoGrid');
+        renderPromos('promoGrid');
+        renderInstagram();
+        renderFilterTabs();
+        filterMenu();
+
+        // Trigger initial scroll check
+        setTimeout(() => window.dispatchEvent(new Event('scroll')), 100);
+    }
+
+    init();
+    </script>
+</body>
+</html>
